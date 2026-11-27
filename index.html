@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邓童童 · 企业AI提效与智能线索Agent工作台（实战作品集）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M10 6.5h4M6.5 10v5.5a2 2 0 0 0 2 2H14"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">企业智能线索评分分发 &amp; 飞书多维表格协同工作台</div>
+          <div class="brand-sub">邓童童 · AI应用运营 / Agent落地实战作品台（公网免登录可直接交互体验）</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="作品集核心模块导航">
+        <button type="button" class="nav-tab active" data-target="panel-demo">01 在线交互沙盒</button>
+        <button type="button" class="nav-tab" data-target="panel-arch">02 飞书Agent架构与PRD</button>
+        <button type="button" class="nav-tab" data-target="panel-qa">03 异常兜底与Bad Case台账</button>
+        <button type="button" class="nav-tab" data-target="panel-sop">04 部门推广SOP与ROI测算</button>
+      </nav>
+
+      <div class="author-pill">
+        <span class="badge-soft">人工智能本科 · 离职随时到岗</span>
+        <button type="button" class="btn-outline" id="openContactBtn">候选人名片</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div class="hero-left">
+        <h1>从一线业务痛点长出来的企业级 AI 自动化闭环</h1>
+        <p>针对多渠道人工巡检漏单、超期冷线索空耗工时、合规敏感词误发及手工填表滞后四大痛点，基于 Claude Code / Codex + 结构化 Prompt + 合规知识库 + 飞书 CLI/API 构建的人机协同工作台。</p>
+      </div>
+      <div class="kpi-Strip">
+        <div class="kpi-chip">
+          <div class="kpi-num">86.7%</div>
+          <div class="kpi-label">日均巡检录入工时缩减</div>
+        </div>
+        <div class="kpi-chip">
+          <div class="kpi-num">100%</div>
+          <div class="kpi-label">超7天无效冷线索自动拦截</div>
+        </div>
+        <div class="kpi-chip">
+          <div class="kpi-num">0 漏记</div>
+          <div class="kpi-label">飞书多维表格实时写入</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: LIVE DEMO -->
+    <section id="panel-demo" class="tab-panel active" data-screen-label="01-live-demo">
+      <div class="workbench-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="step-tag">INPUT</span> 模拟业务进线输入与风控参数</div>
+          </div>
+
+          <div class="form-label"><span>一键切换 4 类典型企业真实进线场景：</span></div>
+          <div class="preset-list" id="presetContainer"></div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="channelSelect">线索来源渠道</label>
+              <select id="channelSelect">
+                <option value="官网企业咨询表单">官网企业咨询表单</option>
+                <option value="社媒私信进线">社媒私信进线</option>
+                <option value="企业微信客服工单">企业微信客服工单</option>
+                <option value="公开评论区巡检">公开评论区巡检</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ageSelect">线索产生距今时效</label>
+              <select id="ageSelect">
+                <option value="2">2 小时前（鲜活）</option>
+                <option value="5">5 小时前（鲜活）</option>
+                <option value="18">18 小时前（鲜活）</option>
+                <option value="72">3 天前（7天窗口内）</option>
+                <option value="240">10 天前（超7天冷线索）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="leadInput">
+              <span>客户原始咨询 / 评论文本（支持随意修改输入测试）</span>
+            </label>
+            <textarea id="leadInput"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="thresholdRange">
+              <span>人机协同置信度熔断阈值（低于阈值强制转人工复核）</span>
+              <strong id="thresholdLabel" style="color:#1456f0;">75%</strong>
+            </label>
+            <input type="range" id="thresholdRange" min="55" max="96" value="75" />
+          </div>
+
+          <button type="button" class="btn-primary" id="runAgentBtn" style="width:100%;justify-content:center;padding:11px 16px;">
+            运行 Agent 评分校验并同步写入飞书台账
+          </button>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span class="step-tag">PIPELINE</span> Agent 四步结构化推理与合规熔断详情</div>
+              <span id="freshnessBadge" class="pill pill-ok">7天内鲜活</span>
+            </div>
+
+            <div class="pipeline-grid">
+              <div class="node-box">
+                <div class="node-head">
+                  <span class="node-title">节点 1 · 意图识别与槽位抽取 (JSON)</span>
+                </div>
+                <pre class="code-block" id="jsonOutput"></pre>
+              </div>
+
+              <div class="node-box">
+                <div class="node-head">
+                  <span class="node-title">节点 2 · 意向评分与智能路由分发</span>
+                  <span id="tierBadge" class="pill pill-s">S级</span>
+                </div>
+                <div class="kv-list">
+                  <div class="kv-row"><span>综合意向分</span><strong id="scoreVal">92 / 100</strong></div>
+                </div>
+                <div class="score-bar-track"><div class="score-bar-fill" id="scoreFill" style="width:92%;"></div></div>
+                <div class="kv-list">
+                  <div class="kv-row"><span>模型置信度</span><strong id="confVal">94%</strong></div>
+                  <div class="kv-row"><span>自动流转决策</span><strong id="routeVal" style="text-align:right;color:#1456f0;"></strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="node-box" style="margin-top:14px;">
+              <div class="node-head">
+                <span class="node-title">节点 3 · 企业知识库（RAG）检索命中 &amp; 广告法合规重写</span>
+                <button type="button" class="btn-outline" id="copyDraftBtn" style="padding:4px 10px;font-size:12px;">复制合规话术</button>
+              </div>
+              <div id="guardAlert" class="guard-alert passed"></div>
+              <div id="kbList" style="font-size:12.5px;margin-bottom:8px;"></div>
+              <div style="font-size:12px;font-weight:700;color:#475569;">生成的真人感业务回复草稿（已剔除 AI 套话与违规承诺）：</div>
+              <div class="reply-draft" id="replyDraft"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span class="step-tag">LARK BASE</span> 节点 4 · 飞书多维表格实时同步台账（累计 <span id="recordCount">3</span> 条）</div>
+              <button type="button" class="btn-outline" id="exportCsvBtn" style="padding:5px 11px;font-size:12px;">导出 CSV 报表</button>
+            </div>
+
+            <div class="table-toolbar">
+              <div class="filter-group">
+                <button type="button" class="filter-chip active" data-filter="ALL">全部工单</button>
+                <button type="button" class="filter-chip" data-filter="S级">S级加急</button>
+                <button type="button" class="filter-chip" data-filter="A级">A级跟进</button>
+                <button type="button" class="filter-chip" data-filter="人工复核">待人工复核</button>
+                <button type="button" class="filter-chip" data-filter="C级过滤">C级已过滤</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>同步时间</th>
+                    <th>来源渠道</th>
+                    <th>咨询内容摘要</th>
+                    <th>线索时效</th>
+                    <th>评分</th>
+                    <th>分级</th>
+                    <th>合规校验</th>
+                    <th>下游触发动作</th>
+                  </tr>
+                </thead>
+                <tbody id="baseTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARCHITECTURE & PRD -->
+    <section id="panel-arch" class="tab-panel" data-screen-label="02-arch-prd">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-tag">PRD &amp; ARCH</span> 实战项目深拆：多渠道商业线索智能巡检与飞书多维表格同步 Agent</div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:18px;">
+          <div class="node-box">
+            <div class="node-title" style="margin-bottom:8px;">一、立项背景与一线真实痛点（Why）</div>
+            <p style="font-size:13px;color:#334155;margin-bottom:8px;">在前期负责多渠道获客运营（累计沉淀 1000+ 客户询盘）与高监管类目数字化提效过程中，发现传统人工线索处理存在四大顽疾：</p>
+            <div class="kv-list">
+              <div class="kv-row"><span>痛点 1 · 人工漏看与超期空耗</span><strong>约 35% 精力浪费在超过 7 天的冷旧帖</strong></div>
+              <div class="kv-row"><span>痛点 2 · 平台风控与合规踩雷</span><strong>固定模板易判群发，绝对化词汇易拒审</strong></div>
+              <div class="kv-row"><span>痛点 3 · 跨软件手工搬运滞后</span><strong>多平台截图填 Excel 日均耗时 90 分钟</strong></div>
+              <div class="kv-row"><span>痛点 4 · 网页动态改版点不动</span><strong>纯 DOM 脚本遇复杂弹窗/Canvas 易中断</strong></div>
+            </div>
+          </div>
+
+          <div class="node-box">
+            <div class="node-title" style="margin-bottom:8px;">二、产品目标与核心边界定义（What）</div>
+            <p style="font-size:13px;color:#334155;margin-bottom:8px;">不追求脱离人工监管的“全自动黑盒”，而是设计一套<strong>“前置硬规则过滤 + 大模型结构化分级 + 关键动作人机协同确认 + 飞书台账自动落盘”</strong>的稳健生产流：</p>
+            <div class="kv-list">
+              <div class="kv-row"><span>硬性过滤层</span><strong>仅保留 ≤7 天鲜活需求，自动剔除同行矩阵号</strong></div>
+              <div class="kv-row"><span>跨端执行层</span><strong>浏览器 DevTools 批量读取 + 桌面 GUI 坐标树兜底</strong></div>
+              <div class="kv-row"><span>安全红线层</span><strong>外发/删除等不可逆动作默认填入待人工点确认</strong></div>
+              <div class="kv-row"><span>数据闭环层</span><strong>CLI 自动写入飞书多维表格五张业务子表并传截图</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="node-title" style="margin-bottom:10px;">三、端到端五层工作流架构图（Vector Architecture）</div>
+        <div class="arch-svg-wrap">
+          <svg viewBox="0 0 1120 210" width="100%" height="auto" role="img" aria-label="五层Agent工作流架构图">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1456f0"></path>
+              </marker>
+            </defs>
+            <rect x="14" y="24" width="196" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+            <rect x="14" y="24" width="196" height="32" rx="10" fill="#eef4ff"></rect>
+            <text x="112" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1456f0">1. 跨端感知采集层</text>
+            <text x="28" y="80" font-size="12" fill="#334155">· 独立后台浏览器窗口隔离</text>
+            <text x="28" y="104" font-size="12" fill="#334155">· JS 脚本单次极速结构化提取</text>
+            <text x="28" y="128" font-size="12" fill="#334155">· 遇系统弹窗/Canvas无缝切</text>
+            <text x="28" y="148" font-size="12" fill="#334155">  Windows GUI 坐标树兜底</text>
+
+            <line x1="210" y1="105" x2="240" y2="105" stroke="#1456f0" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="242" y="24" width="196" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+            <rect x="242" y="24" width="196" height="32" rx="10" fill="#eef4ff"></rect>
+            <text x="340" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1456f0">2. 前置规则硬筛层</text>
+            <text x="256" y="80" font-size="12" fill="#334155">· 时效硬卡：仅抓 ≤7 天鲜活帖</text>
+            <text x="256" y="104" font-size="12" fill="#334155">· 黑名单库：剔除引流矩阵号</text>
+            <text x="256" y="128" font-size="12" fill="#334155">· 去重校验：比对历史 UID 库</text>
+            <text x="256" y="152" font-size="12" fill="#047857" font-weight="600">→ 节省 60%+ 无效 Token 消耗</text>
+
+            <line x1="438" y1="105" x2="468" y2="105" stroke="#1456f0" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="470" y="24" width="210" height="162" rx="10" fill="#ffffff" stroke="#1456f0" stroke-width="2"></rect>
+            <rect x="470" y="24" width="210" height="32" rx="10" fill="#1456f0"></rect>
+            <text x="575" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. LLM 认知与知识库层</text>
+            <text x="484" y="80" font-size="12" fill="#334155">· JSON 槽位抽取与 S/A/B/C 评分</text>
+            <text x="484" y="104" font-size="12" fill="#334155">· 检索产品规格与广告合规 RAG</text>
+            <text x="484" y="128" font-size="12" fill="#334155">· 禁用词正则 + AI 腔去模板重写</text>
+            <text x="484" y="152" font-size="12" fill="#334155">· 句式动态轮换防平台群发判定</text>
+
+            <line x1="680" y1="105" x2="710" y2="105" stroke="#1456f0" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="712" y="24" width="186" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+            <rect x="712" y="24" width="186" height="32" rx="10" fill="#eef4ff"></rect>
+            <text x="805" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1456f0">4. 人机协同风控层</text>
+            <text x="726" y="80" font-size="12" fill="#334155">· 分波次间隔冷却（单轮上限熔断）</text>
+            <text x="726" y="104" font-size="12" fill="#334155">· 低置信度/高风险强制挂起人工</text>
+            <text x="726" y="128" font-size="12" fill="#334155">· 上屏核验后自动同框居中截图</text>
+            <text x="726" y="152" font-size="12" fill="#b45309" font-weight="600">→ 保障业务账号零违规风控</text>
+
+            <line x1="898" y1="105" x2="928" y2="105" stroke="#1456f0" stroke-width="2" marker-end="url(#arrow)"></line>
+
+            <rect x="930" y="24" width="176" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
+            <rect x="930" y="24" width="176" height="32" rx="10" fill="#eef4ff"></rect>
+            <text x="1018" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1456f0">5. 飞书多维表格闭环</text>
+            <text x="944" y="80" font-size="12" fill="#334155">· 子进程环境隔离调 lark-cli</text>
+            <text x="944" y="104" font-size="12" fill="#334155">· 按业务动作精准路由 5 张子表</text>
+            <text x="944" y="128" font-size="12" fill="#334155">· 自动上传实况凭证附件图片</text>
+            <text x="944" y="152" font-size="12" fill="#334155">· 自动汇总每日运营漏斗日报</text>
+          </svg>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="node-head">
+            <span class="node-title">四、生产环境 System Prompt 结构化契约片段（节选脱敏版）</span>
+            <button type="button" class="btn-outline" id="copyPromptBtn" style="padding:4px 10px;font-size:12px;">复制 Prompt 模板</button>
+          </div>
+          <pre class="code-block" id="sysPromptCode"># Role: 企业商业线索分级与合规响应 Agent
+
+## 1. 硬性输入校验（Pre-Check）
+- 若 `post_age_hours > 168`（超过7天）或 `author_uid` 命中同行引流黑名单：直接输出 `"tier": "C_FILTERED"`，禁止生成任何外发回复。
+
+## 2. 评分与知识库约束（Grounding &amp; Guardrails）
+- 仅依据挂载的《产品标准规格库》与《广告法合规红线库》作答，未提及的价格与定制周期一律引导人工顾问确认，严禁编造数字。
+- 强制过滤禁用词：["100%", "绝对", "根治", "包过", "全网最低"]；外发话术控制在 25-55 字真人自然口语，禁止使用固定编号标题与感叹号堆砌。
+
+## 3. 严格 JSON 输出格式
+{
+  "intent_type": "commercial_procurement | compliance_sensitive | general | spam",
+  "lead_score": 0-100,
+  "tier": "S | A | MANUAL_REVIEW | C_FILTERED",
+  "kb_citations": ["KB-XXX"],
+  "reply_draft": "符合真人同行商量口吻的合规简短回复"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BAD CASE & QA -->
+    <section id="panel-qa" class="tab-panel" data-screen-label="03-qa-guardrails">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-tag">QA &amp; BAD CASE</span> 线上真实异常归因复盘与降级熔断机制（5 大典型案例）</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>线上异常现象（Bad Case）</th>
+                <th>底层根因定位</th>
+                <th>产品与工程双层兜底策略</th>
+                <th>迭代后验证结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BC-01</strong></td>
+                <td>早期生成话术机械重复、带营销腔，易被平台识别为群发限制</td>
+                <td>单一静态 Prompt 模板导致句式趋同，缺乏频次冷却约束</td>
+                <td>① 建立禁用 AI 腔词库与句式轮换规则；② 引入分波次间隔机制（单轮硬上限 ≤10 条，触发风控提示立停）</td>
+                <td>话术人工抽检自然度达标，连续运行零风控弹窗</td>
+              </tr>
+              <tr>
+                <td><strong>BC-02</strong></td>
+                <td>客户诱导询问“能不能写包治/100%有效”时，模型顺着对方口吻违规附和</td>
+                <td>大模型默认迎合用户倾向（Sycophancy），缺乏前置红线熔断</td>
+                <td>在 LLM 前后各加一层高监管类目敏感词正则拦截器，命中即强制转 `人工复核` 并加载标准合规解释模板</td>
+                <td>违规承诺词外泄率降至 0%，一次过审率显著提升</td>
+              </tr>
+              <tr>
+                <td><strong>BC-03</strong></td>
+                <td>平台前端 DOM 改版或弹出原生文件框时，常规浏览器脚本点击失效卡死</td>
+                <td>Canvas 控件与系统级对话框不在网页 DOM 树内</td>
+                <td>设计双通道接力：常规页面走 DevTools 极速读取，遇点不动控件自动切换 Windows 桌面 UI 坐标树点击，用完立即释放鼠标</td>
+                <td>复杂发布与上传流程端到端成功率提升至 98%+</td>
+              </tr>
+              <tr>
+                <td><strong>BC-04</strong></td>
+                <td>自动写入飞书多维表格时偶发 `EOF` 断连报错及本地残留临时数据文件</td>
+                <td>本机海外代理端口干扰国内飞书接口直连；异常退出未清理缓存</td>
+                <td>在调用 `lark-cli` 子进程内临时清空代理环境变量强制直连，并绑定命令尾部强制清理 `.ndjson` 临时文件</td>
+                <td>飞书多维表格同步成功率达 100%，工作区零垃圾残留</td>
+              </tr>
+              <tr>
+                <td><strong>BC-05</strong></td>
+                <td>主浏览器自动化时新开窗口抢占前台焦点，打断业务人员正常办公</td>
+                <td>默认 `new_page` 易唤起无登录态副窗口或跳走当前浏览页</td>
+                <td>建立 `about:blank#ai-workspace` 专属后台哨兵窗口机制，所有新标签与截图全在后台独立窗口内静默完成</td>
+                <td>实现同账号人机双窗口完全并行，零办公打断</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SOP & ROI -->
+    <section id="panel-sop" class="tab-panel" data-screen-label="04-sop-roi">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="step-tag">TEAM SOP</span> 给非技术业务同事看的「三步极简操作手册」</div>
+          </div>
+          <p style="font-size:13px;color:#475569;margin-bottom:14px;">企业内部工具买来没人用，往往是因为操作太复杂。落地时专门将底层脚本封装为业务人员零代码上手的 3 步标准流程：</p>
+
+          <div class="sop-step">
+            <div class="sop-num">1</div>
+            <div>
+              <strong>第一步：确认环境并一键触发本轮巡检</strong>
+              <p style="font-size:12.5px;color:#475569;margin-top:3px;">保持主浏览器已登录业务账号（无需关闭手头正在看的工作页面），点击运行巡检指令，系统自动在后台工作窗拉取近 7 天鲜活咨询。</p>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">2</div>
+            <div>
+              <strong>第二步：人工花 3 分钟扫一眼「待复核」高优单</strong>
+              <p style="font-size:12.5px;color:#475569;margin-top:3px;">打开飞书多维表格视图，C 级垃圾信息已自动过滤；只需检查标黄的 S 级大单和合规敏感单，确认输入框预填话术无误后点发送。</p>
+            </div>
+          </div>
+
+          <div class="sop-step">
+            <div class="sop-num">3</div>
+            <div>
+              <strong>第三步：下班前查看自动汇总日报</strong>
+              <p style="font-size:12.5px;color:#475569;margin-top:3px;">当日新增线索数、各渠道回复率、高意向私聊进线摘要及实况截图已自动归档至飞书《数据统计》总表，无需再手工拼周报。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="step-tag">ROI METRICS</span> 业务部门落地前后量化提效核算</div>
+          </div>
+          <p style="font-size:13px;color:#475569;">以单人每日处理多渠道线索巡检、合规初审与飞书 CRM 台账归档为基准测算：</p>
+
+          <div class="metric-compare">
+            <div class="metric-box">
+              <h4>日均重复巡检与填表耗时</h4>
+              <div class="metric-big">90m → 12m</div>
+              <p style="font-size:12px;color:#64748b;margin-top:4px;">每日净省约 1.3 小时纯机械人工</p>
+            </div>
+            <div class="metric-box">
+              <h4>超期冷帖无效跟进率</h4>
+              <div class="metric-big">35% → 0%</div>
+              <p style="font-size:12px;color:#64748b;margin-top:4px;">7天时效硬筛把精力全留给鲜活客源</p>
+            </div>
+            <div class="metric-box">
+              <h4>多维表格台账完整率</h4>
+              <div class="metric-big">82% → 100%</div>
+              <p style="font-size:12px;color:#64748b;margin-top:4px;">带链接与同框截图自动归档零遗漏</p>
+            </div>
+          </div>
+
+          <div class="node-box" style="margin-top:16px;">
+            <div class="node-title" style="margin-bottom:8px;">候选人能力快速映射（匹配岗位：AI应用运营 / AI产品助理 / Agent落地专员）</div>
+            <div class="kv-list">
+              <div class="kv-row"><span>AI 编程与自动化工具栈</span><strong>Claude Code / Codex / Cursor / Antigravity Skill</strong></div>
+              <div class="kv-row"><span>跨端执行与协同底座</span><strong>Chrome DevTools MCP + Windows GUI Agent + 飞书多维表格 CLI</strong></div>
+              <div class="kv-row"><span>数据处理与分析基础</span><strong>Python 脚本处理 / SQL 基础查询 / Excel 转化漏斗透视</strong></div>
+              <div class="kv-row"><span>教育背景与到岗状态</span><strong>河南工业大学 · 人工智能本科 ｜ 现居杭州萧山 · 随时到岗</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title" id="contactModalTitle">邓童童 · 候选人联系名片</div>
+        <button type="button" class="btn-outline" id="closeContactBtn" style="padding:4px 10px;">关闭</button>
+      </div>
+      <div class="kv-list" style="font-size:13.5px;">
+        <div class="kv-row"><span>求职方向</span><strong>AI应用运营 / AI产品助理 / Agent落地专员</strong></div>
+        <div class="kv-row"><span>学历专业</span><strong>河南工业大学 · 人工智能（本科）</strong></div>
+        <div class="kv-row"><span>现居区域</span><strong>杭州 · 萧山（近滨江长河/西兴）</strong></div>
+        <div class="kv-row"><span>到岗状态</span><strong>已离职 · 随时到岗</strong></div>
+        <div class="kv-row"><span>联系电话</span><strong>136-5379-3130 / 177-0381-5492</strong></div>
+        <div class="kv-row"><span>电子邮箱</span><strong>2922396644@qq.com</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
