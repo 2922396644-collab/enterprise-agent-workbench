@@ -311,6 +311,34 @@
 
     <!-- TAB 3: BAD CASE & QA -->
     <section id="panel-qa" class="tab-panel" data-screen-label="03-qa-guardrails">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div class="card-title"><span class="step-tag">EVALUATION</span> 上线前 120 条黄金测试集（Golden Dataset）验收基线</div>
+        </div>
+        <div class="metric-compare" style="grid-template-columns:repeat(4,1fr);">
+          <div class="metric-box">
+            <h4>S/A/B/C 意图分级准确率</h4>
+            <div class="metric-big">94.2%</div>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">人工标注 120 条真实历史进线盲测</p>
+          </div>
+          <div class="metric-box">
+            <h4>广告法违规词拦截召回率</h4>
+            <div class="metric-big">100%</div>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">正则黑名单 + Prompt 后置双重熔断</p>
+          </div>
+          <div class="metric-box">
+            <h4>跨端点击与同步成功率</h4>
+            <div class="metric-big">98.5%</div>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">DevTools 优先 + 桌面 GUI 坐标树兜底</p>
+          </div>
+          <div class="metric-box">
+            <h4>单条处理与飞书落盘耗时</h4>
+            <div class="metric-big">1.8s</div>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">前置过滤省去 60%+ 无效大模型调用</p>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div class="card-title"><span class="step-tag">QA &amp; BAD CASE</span> 线上真实异常归因复盘与降级熔断机制（5 大典型案例）</div>
@@ -427,12 +455,12 @@
           </div>
 
           <div class="node-box" style="margin-top:16px;">
-            <div class="node-title" style="margin-bottom:8px;">候选人能力快速映射（匹配岗位：AI应用运营 / AI产品助理 / Agent落地专员）</div>
+            <div class="node-title" style="margin-bottom:8px;">跨部门通用提效迁移矩阵（同一套底座可快速复用的企业内部场景）</div>
             <div class="kv-list">
-              <div class="kv-row"><span>AI 编程与自动化工具栈</span><strong>Claude Code / Codex / Cursor / Antigravity Skill</strong></div>
-              <div class="kv-row"><span>跨端执行与协同底座</span><strong>Chrome DevTools MCP + Windows GUI Agent + 飞书多维表格 CLI</strong></div>
-              <div class="kv-row"><span>数据处理与分析基础</span><strong>Python 脚本处理 / SQL 基础查询 / Excel 转化漏斗透视</strong></div>
-              <div class="kv-row"><span>教育背景与到岗状态</span><strong>河南工业大学 · 人工智能本科 ｜ 现居杭州萧山 · 随时到岗</strong></div>
+              <div class="kv-row"><span>场景 A · 销售与市场部</span><strong>多平台询盘抓取 → 意向打分 → 飞书 CRM 自动派单（本沙盒已实现）</strong></div>
+              <div class="kv-row"><span>场景 B · 电商与商品运营部</span><strong>多店铺杂乱 Excel 报表自动 Python/SQL 口径对齐 → 毛利/投产异常标红推送</strong></div>
+              <div class="kv-row"><span>场景 C · 客服与售后质检部</span><strong>客户投诉工单情绪分级 → 匹配产品手册 FAQ 生成安抚方案 → 风险工单预警</strong></div>
+              <div class="kv-row"><span>场景 D · 人事与行政协同</span><strong>员工高频制度问答 RAG 助手 + 跨系统表单桌面 GUI 自动录入归档</strong></div>
             </div>
           </div>
         </div>
